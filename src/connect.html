@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect your AI · GuideYou Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102339;background:#f4f7f7;font:16px/1.55 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;background:white;border-bottom:1px solid #dde5e8}
+strong{font-size:22px;letter-spacing:-1px}strong span,a{color:#006e68}small{font-weight:650;color:#13675f;background:#def5f0;padding:5px 10px;border-radius:20px}
+main{margin:5vh auto;padding:0 18px;max-width:680px}
+section{padding:clamp(20px,5vw,40px);background:white;border:1px solid #dbe5e6;border-radius:22px;box-shadow:0 12px 40px #0f384208}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.12;letter-spacing:-1.4px;margin:0 0 16px}h2{font-size:22px;line-height:1.3}
+p,li{color:#45586b}ol,ul{padding-left:22px}li{margin:10px 0}
+input,select,button,.button,code{border-radius:11px;border:1px solid #bdcdd1;display:block;width:100%;padding:13px 15px;font:inherit}
+button,.button{border:none;background:#006e68;color:white;text-align:center;text-decoration:none;cursor:pointer;font-weight:680;margin-top:18px}
+button:hover,.button:hover{filter:brightness(.92)}button:disabled{opacity:.6;cursor:wait}
+.secondary,code{color:#173a4a;background:#eef4f5}code{font:15px monospace;overflow-wrap:anywhere}
+label{display:block;font-weight:620;margin:16px 0}input,select{margin-top:5px;font-weight:400}
+[hidden]{display:none!important}#preview{display:flex;gap:6px;overflow:auto}img{width:75px;height:75px;object-fit:cover;border-radius:9px}
+#client,#summary{overflow-wrap:anywhere;white-space:pre-line}#error{color:#94271d;font-weight:600}#error:empty{display:none}
+footer{margin:16px;color:#56677b;text-align:center;font-size:14px}
+</style></head><body>
+<header><strong>Guide<span>You</span> Studio</strong><small>Local preview</small></header>
+<main><section>
+<div id="intro">
+<h1>Connect your AI</h1>
+<p>Build a tour in your desktop AI app and review it in Creator Studio.</p>
+<ol><li>In Codex desktop, open <b>Settings → MCP servers</b> and add a server.</li>
+<li>Choose <b>Streamable HTTP</b>, name it <b>GuideYou</b> and paste this URL.</li></ol>
+<code id="endpoint"></code><button id="copy">Copy server URL</button>
+<p>Save the server, select <b>Restart</b> if shown, then choose <b>Authenticate</b>. Your browser will open the publisher sign-in page. Leave this Mac running during the test.</p>
+<p>This local address works only on this Mac. Hosted AI connectors need a public HTTPS connection.</p>
+</div>
+<div id="account" hidden>
+<h1>Connect your publisher account</h1>
+<p id="client"></p>
+<form id="signin" hidden>
+<p>Only use a temporary local test account. Never enter live Studio credentials. Your AI won’t receive your password.</p>
+<label>Email<input type="email" autocomplete="username" id="email" required></label>
+<label>Password<input type="password" autocomplete="current-password" id="password" required></label>
+<button>Sign in to Studio</button>
+</form>
+<div id="choose" hidden>
+<label>Publisher profile<select id="profile"></select></label>
+<label>Tour photos<input id="photos" type="file" multiple accept=".jpg,.jpeg,.png,.avif,.webp,.tif,.tiff"></label>
+<div id="preview"></div><p id="count">Optional. Choose pictures in walking order.</p>
+<p>For one hour, your AI can read this profile’s tour examples and route pins, see selected photos and GPS hints, and prepare one new draft. It cannot publish, delete or edit existing tours.</p>
+<p>Pictures are copied to temporary local storage. You will approve the draft separately before Studio uploads.</p>
+<button id="connect">Allow access and connect</button>
+</div></div>
+<div id="active" hidden>
+<h1 id="heading">Finish connecting</h1>
+<a class="button" id="callback" target="_blank" rel="noreferrer" hidden>Return to the AI app</a>
+<p id="status" role="status"></p>
+<div id="decision" hidden><h2>Save this unpublished draft?</h2><p id="summary"></p>
+<button id="save">Save draft to Studio</button><button class="secondary" id="decline">Decline</button></div>
+<a id="draft" target="_blank" rel="noreferrer" hidden>Review draft in Studio →</a>
+</div>
+<p id="error" role="alert"></p>
+<button id="disconnect" class="secondary" hidden>Cancel connection</button>
+</section><footer>GuideYou Creator Studio · Local preview</footer></main>
+<script src="/connect.js"></script></body></html>
