@@ -2,7 +2,8 @@
 const el=id=>document.getElementById(id);
 const show=(id,visible)=>{el(id).hidden=!visible;};
 const text=(id,value)=>{el(id).textContent=value;};
-const demo=location.port==="3151";
+async function start() {
+const {demo}=await (await fetch("/mode")).json();
 if(demo){
   document.querySelector("header small").textContent="Synthetic demo";
   document.querySelector("#intro p").textContent="Try a fictional walk in Example Bay with one generated blue gate illustration. No Studio account or uploads.";
@@ -96,6 +97,12 @@ el("connect").onclick=guarded(async()=>{
     await send("photo",p);
   }
   const {callback}=await send("connect",{profileId,consent:true,count:photos.length});
+  if(new URL(callback).origin===location.origin && new URL(callback).pathname==="/oauth/callback"){
+    const response=await fetch(callback,{redirect:"error"});
+    if(!response.ok)throw new Error("Connection expired. Ask Codex to reconnect.");
+    await refresh();
+    return;
+  }
   el("callback").href=callback;show("callback",true);
   text("status","Click Return to the AI app within one minute. Keep this tab open to approve the draft.");
   await refresh();
@@ -110,3 +117,6 @@ if(key){
   sessionStorage.setItem("guideyou-flow",key);history.replaceState(null,"","/connect");
   show("intro",false);show("disconnect",true);guarded(refresh)();
 }
+
+}
+start().catch(()=>{document.getElementById("error").textContent="Could not open GuideYou. Reconnect from your AI app.";});

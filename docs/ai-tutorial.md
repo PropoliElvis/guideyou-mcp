@@ -1,5 +1,7 @@
 # Build a draft with a desktop AI app
 
+Using Codex desktop? [Start with one prompt](codex.md) and skip the manual connection steps below.
+
 ## 1. Start with the practice tour
 
 1. Follow the [installation instructions](../README.md#try-the-demo-on-your-mac), then open **Try Demo.command**. The demo uses sample data and works without a Studio account.

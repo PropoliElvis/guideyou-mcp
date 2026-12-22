@@ -26,7 +26,7 @@ const allowedCallback=value=>{
     && ["/auth/callback","/callback","/oauth/callback"].includes(url.pathname);
 };
 
-export function createGateway({origin,base,studio,redirectUris=[],demo=false}) {
+export function createGateway({origin,base,studio,redirectUris=[],demo=false,onDisconnect}) {
   if(!demo && (base.protocol!=="http:" || base.hostname!=="127.0.0.1" || base.href!==base.origin+"/"))
     throw new Error("Use the loopback test API.");
   // Hosted clients must be explicitly registered by the operator. No wildcard redirects.
@@ -46,6 +46,7 @@ export function createGateway({origin,base,studio,redirectUris=[],demo=false}) {
     codes.delete(f.code);
     tokens.delete(f.access);
     f.closed=true;
+    if(f.access)onDisconnect?.(f.access);
     f.decision?.resolve(false);
     await Promise.all([...f.transports.values()].map(t=>t.close()));
     if(f.folder) await rm(f.folder,{recursive:true,force:true});
@@ -111,6 +112,7 @@ export function createGateway({origin,base,studio,redirectUris=[],demo=false}) {
     res.type("text/plain").send(f.connection.review());
   });
   app.get(["/","/connect"],(_,res)=>res.sendFile(page));
+  app.get("/mode",(_,res)=>res.json({demo}));
   app.get("/connect.js",(_,res)=>res.sendFile(script));
   app.post("/control/:action",async(req,res)=>{
     if(req.headers.origin!==origin) return res.sendStatus(403);
