@@ -29,6 +29,14 @@ Additional providers need verified callback registration by the operator before 
 
 ## Build or revise a walk
 
+You can start with a route in a city that has no published tours. Photos are optional for a draft. Try this prompt with your own destination.
+
+> Use GuideYou to plan a new walk in [city, country] from [start] to [end]. Call find_tour_city first. Reuse the existing city or propose the matching verified city. If there are several matches, ask me. Continue without photos if I haven't shared any. Show the proposed walk and ask before saving a private Studio draft.
+
+Searching changes nothing. Approving the save can add the selected city to the shared directory. Check the city and country on the approval page. If no match appears, try the local spelling with the English country name. City data includes a filtered index from [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+For a walk with photos, add this instruction.
+
 > Start with my publisher session. Review every supplied picture. Identify signs and junctions as well as attractions. Propose a walking order with picture numbers and ask about uncertain turns. Research the landmarks and show sources. Show me the title, description, categories, price, narration, picture cues and exclusions before asking to save a private draft.
 
 For a revision, identify the original from your own tours and ask for a separate revised draft. The route stays fixed. You can revise text, price, category, step titles, spoken directions, image sequences, English system narration and cue times. Rewriting narration can replace its audio or make that step silent. Legacy tours containing trances require manual review. The connector cannot publish, delete or overwrite originals.
