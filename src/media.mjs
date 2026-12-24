@@ -79,9 +79,9 @@ export async function openMedia(folder) {
       async photo(id, promo=false) {
         const bytes = await read(pictures[id-1],48);
         if (reviewed.get(id) !== hash(bytes)) throw new Error("Review changed or unseen photo " + id + " again.");
-        for (const size of [1920,1280,960]) {
+        for (const size of [2048,1536,1024]) {
           const {data,info} = await image(bytes).resize(size,size,{fit:"inside",withoutEnlargement:true})
-            .webp({quality:84}).toBuffer({resolveWithObject:true});
+            .webp({quality:86}).toBuffer({resolveWithObject:true});
           if (promo && info.height>info.width) throw new Error("Choose a landscape cover/gallery photo instead of " + id);
           if (data.length<=2097152) return upload(data,promo?"webp":"picture","image/webp");
         }
